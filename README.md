@@ -3,19 +3,19 @@
 - プロジェクトをクローンする
 
 ```
-git clone git@github.com:Maki0421makimaki/test-contact-form.git
+git clone git@github.com:Maki0421makimaki/product-detail-page.git
 ```
 
 - リポジトリ名を変更
 
 ```
-mv laravel-docker-template リポジトリ名
+mv product-detail-page リポジトリ名
 ```
 
 - リポートリポジトリのURL変更
 
 ```
-cd todo
+cd リポジトリ名
 git remote set-url origin 作成したリポジトリのurl
 git remote -v
 ```
