@@ -49,9 +49,9 @@
                 <div class="season-area">
                     @foreach ($seasons as $season)
                         <label>
-                            <input 
-                                type="checkbox" 
-                                name="season[]" 
+                            <input
+                                type="checkbox"
+                                name="season[]"
                                 value="{{ $season->id }}"
                                 {{ in_array($season->id, old('season', $product->seasons->pluck('id')->toArray())) ? 'checked' : '' }}
                             >
@@ -74,12 +74,21 @@
             </div>
         </div>
 
-        <!-- ボタン -->
-        <div class="button-area">
-            <a href="/products" class="back-btn">戻る</a>
-            <button type="submit" class="submit-btn">変更を保存</button>
-        </div>
+    
 
+        <form action="/products/{{ $product->id }}/update" method="POST">
+            @csrf
+            @method('PUT')
+
+            <!-- 入力欄 -->
+
+            <div class="button-area">
+                <a href="/products" class="back-btn">戻る</a>
+                <button type="submit" class="submit-btn">変更を保存</button>
+            </div>
+        </form>
+
+        <!-- 削除フォーム-->
         <div class="delete-area">
             <form action="/products/{{ $product->id }}/delete" method="POST">
                 @csrf
@@ -95,9 +104,15 @@
                         <path d="M10 11v6"/>
                         <path d="M14 11v6"/>
                     </svg>
-        </button>
+                </button>
             </form>
         </div>
+
+
+
+
+
+
 
     </form>
 

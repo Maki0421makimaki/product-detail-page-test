@@ -13,21 +13,17 @@ class CreateProductsTable extends Migration
      */
     public function up()
     {
+
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('name');$table->integer('price');$table->text('description')->nullable();
+            $table->string('name');
+            $table->integer('price');
+            $table->text('description')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();
         });
-
-        Schema::create('product_season', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('season_id')->constrained()->cascadeOnDelete();
-        });
     }
 
-    
 
     /**
      * Reverse the migrations.

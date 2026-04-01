@@ -9,7 +9,7 @@
 <div class="form-wrapper">
     <h2 class="title">商品登録</h2>
 
-    <form action="/products" method="POST" enctype="multipart/form-data">
+    <form action="/products/register" method="POST" enctype="multipart/form-data">
         @csrf
 
         <!-- 商品名 -->
@@ -44,10 +44,12 @@
         <div class="form-group">
             <label>季節 <span class="required">必須</span> <span class="multi">複数選択可</span></label>
             <div class="radio-group">
-                <label><input type="checkbox" name="season[]" value="1"> 春</label>
-                <label><input type="checkbox" name="season[]" value="2"> 夏</label>
-                <label><input type="checkbox" name="season[]" value="3"> 秋</label>
-                <label><input type="checkbox" name="season[]" value="4"> 冬</label>
+                @foreach ($seasons as $season)
+                    <label>
+                        <input type="checkbox" name="season[]" value="{{ $season->id }}">
+                        {{ $season->name }}
+                    </label>
+                @endforeach
             </div>
             @error('season')
                 <p class="error">{{ $message }}</p>
@@ -58,7 +60,7 @@
         <div class="form-group">
             <label>商品説明 <span class="required">必須</span></label>
             <textarea name="description" placeholder="商品の説明を入力" value="{{ old('description') }}"></textarea>
-            @foreach ($errors->get('price') as $message)
+            @foreach ($errors->get('description') as $message)
                 <p class="error">{{ $message }}</p>
             @endforeach
         </div>

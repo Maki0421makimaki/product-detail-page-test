@@ -3,13 +3,13 @@
 - プロジェクトをクローンする
 
 ```
-git clone git@github.com:Maki0421makimaki/product-detail-page.git
+git clone git@github.com:Maki0421makimaki/product-detail-page-test.git
 ```
 
 - リポジトリ名を変更
 
 ```
-mv product-detail-page リポジトリ名
+mv product-detail-page-test リポジトリ名
 ```
 
 - リポートリポジトリのURL変更
@@ -38,17 +38,17 @@ docker-compose up -d --build
 
 - docker-compose exec php bash
 - composer install
-- cp .env.example .env 
+- cp .env.example .env
 - php artisan key:generate
 - php artisan migrate
 - php artisan db:seed
 
 ## 開発環境
+
 - 商品一覧ページ：http://localhost/products
 - 商品詳細ページ：http://localhost/products/detail/{:productId}
 - 商品登録ページ:http://localhost/products/register
 - 商品情報更新ページ：http://localhost/products/{:productId}/update
-
 
 ## 使用技術
 

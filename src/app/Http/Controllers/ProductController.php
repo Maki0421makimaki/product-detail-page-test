@@ -35,18 +35,19 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
-        $product->load('seasons'); 
+        $product->load('seasons');
         return view('products.show', compact('product'));
     }
 
     public function create()
     {
-        return view('products.create');
+        $seasons = Season::all();
+        return view('products.create', compact('seasons'));
     }
 
     public function store(ProductRequest $request)
     {
-        $imagePath = $request->file('image')->store('products', 'public'); 
+        $imagePath = $request->file('image')->store('products', 'public');
         $product = Product::create([
             'name' => $request->name,
             'price' => $request->price,
